@@ -41,7 +41,7 @@ describe('ProductService Tests', () => {
 		await databaseMock.insert(products).values(product);
 
 		// WHEN
-		await productService.notifyDelay(product.leadTime, product);
+		await productService.processOrder(product);
 
 		// THEN
 		expect(product.available).toBe(0);
@@ -70,7 +70,7 @@ describe('ProductService Tests', () => {
 			await databaseMock.insert(products).values(product);
 
 			// WHEN
-			await productService.handleSeasonalProduct(product);
+			await productService.processOrder(product);
 
 			// THEN
 			expect(product.available).toBe(0);
@@ -97,7 +97,7 @@ describe('ProductService Tests', () => {
 			await databaseMock.insert(products).values(product);
 
 			// WHEN
-			await productService.handleSeasonalProduct(product);
+			await productService.processOrder(product);
 
 			// THEN
 			expect(product.available).toBe(0);
@@ -124,7 +124,7 @@ describe('ProductService Tests', () => {
 			await databaseMock.insert(products).values(product);
 
 			// WHEN
-			await productService.handleSeasonalProduct(product);
+			await productService.processOrder(product);
 
 			// THEN
 			expect(product.available).toBe(0);
@@ -154,7 +154,7 @@ describe('ProductService Tests', () => {
 			await databaseMock.insert(products).values(product);
 
 			// WHEN
-			await productService.handleExpiredProduct(product);
+			await productService.processOrder(product);
 
 			// THEN
 			expect(product.available).toBe(99);
@@ -180,7 +180,7 @@ describe('ProductService Tests', () => {
 			await databaseMock.insert(products).values(product);
 
 			// WHEN
-			await productService.handleExpiredProduct(product);
+			await productService.processOrder(product);
 
 			// THEN
 			expect(product.available).toBe(0);
@@ -206,7 +206,7 @@ describe('ProductService Tests', () => {
 			await databaseMock.insert(products).values(product);
 
 			// WHEN
-			await productService.handleExpiredProduct(product);
+			await productService.processOrder(product);
 
 			// THEN
 			expect(product.available).toBe(0);
